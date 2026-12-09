@@ -1,0 +1,67 @@
+{
+  "name": "semantic-changelog",
+  "version": "0.1.0",
+  "description": "Diff two versions of a structured document by stable id, then have an LLM write a plain-language changelog. Deterministic diff first, model only for wording, graceful failure.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./anthropic": {
+      "types": "./dist/anthropic.d.ts",
+      "import": "./dist/anthropic.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "example": "npx tsx examples/release-notes.ts"
+  },
+  "keywords": [
+    "changelog",
+    "release-notes",
+    "diff",
+    "llm",
+    "ai",
+    "openai",
+    "anthropic",
+    "json-diff"
+  ],
+  "author": "Arham Jamshaid",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": ">=1.0.0",
+    "zod": ">=3.25.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arhamj951/semantic-changelog.git"
+  }
+}
